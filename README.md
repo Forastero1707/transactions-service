@@ -2,23 +2,25 @@
 
 ## 📖 Descripción General
 
-Microservicio **reactivo** que gestiona transacciones bancarias (**depósitos**, **retiros**, **consultas de cuenta**) y valida operaciones con un módulo de riesgo bloqueante basado en JPA/H2.  
-Usa tecnologías modernas como **Spring WebFlux**, **MongoDB Reactivo**, **SSE (Server-Sent Events)** y **Lombok** para simplificar el desarrollo.
+Microservicio **reactivo** que gestiona transacciones bancarias (**depósitos**, **retiros**, **consultas de cuenta**) y
+valida operaciones con un módulo de riesgo bloqueante basado en JPA/H2.  
+Usa tecnologías modernas como **Spring WebFlux**, **MongoDB Reactivo**, **SSE (Server-Sent Events)** y **Lombok** para
+simplificar el desarrollo.
 
 ---
 
 ## 🧠 Arquitectura Técnica
 
-| Capa | Tecnología | Descripción |
-|------|-------------|-------------|
-| API / Endpoints | Spring WebFlux | Endpoints totalmente reactivos (Mono / Flux) |
-| Persistencia | MongoDB Reactivo | Almacena cuentas y transacciones |
-| Módulo Legado | JPA + H2 | Valida reglas de riesgo (bloqueante) |
-| Concurrencia | Reactor Schedulers | Aísla llamadas bloqueantes con `Schedulers.boundedElastic()` |
-| Seed inicial | `CommandLineRunner (DataSeeder)` | Carga reglas de riesgo y cuentas iniciales |
-| Validación | Jakarta Bean Validation | Valida DTOs con `@Valid` |
-| Streaming | SSE (Server-Sent Events) | Envía transacciones en tiempo real |
-| Errores | `@ControllerAdvice` | Manejo consistente de excepciones |
+| Capa            | Tecnología                       | Descripción                                                  |
+|-----------------|----------------------------------|--------------------------------------------------------------|
+| API / Endpoints | Spring WebFlux                   | Endpoints totalmente reactivos (Mono / Flux)                 |
+| Persistencia    | MongoDB Reactivo                 | Almacena cuentas y transacciones                             |
+| Módulo Legado   | JPA + H2                         | Valida reglas de riesgo (bloqueante)                         |
+| Concurrencia    | Reactor Schedulers               | Aísla llamadas bloqueantes con `Schedulers.boundedElastic()` |
+| Seed inicial    | `CommandLineRunner (DataSeeder)` | Carga reglas de riesgo y cuentas iniciales                   |
+| Validación      | Jakarta Bean Validation          | Valida DTOs con `@Valid`                                     |
+| Streaming       | SSE (Server-Sent Events)         | Envía transacciones en tiempo real                           |
+| Errores         | `@ControllerAdvice`              | Manejo consistente de excepciones                            |
 
 ---
 
